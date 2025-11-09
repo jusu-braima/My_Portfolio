@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jusu Braima Portfolio</title>
+    <!-- Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Inter and Sacramento font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Sacramento&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Base styles for the body */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff; /* White background */
+        }
+        /* Styles for the image slider */
+        .slide-container {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+        .slide {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        .slide.active {
+            opacity: 1;
+        }
+        /* Custom styles for section backgrounds */
+        .section-background-1 {
+            background-color: #1a243a; /* Darker blue */
+        }
+        .section-background-2 {
+            background-color: #1f2d47; /* Lighter dark blue */
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header and Image Slider -->
+    <header class="relative w-full h-96 sm:h-[500px] overflow-hidden">
+        <!-- Slideshow Container -->
+        <div class="slide-container">
+            <!-- Slide images (placeholders) -->
+            <img src="https://placehold.co/1920x1080/0d47a1/ffffff?text=Welcome Home" alt="Slide 1: Code Editor" class="slide active">
+            <img src="https://placehold.co/1920x1080/00796b/ffffff?text=Responsive+Website+Design" alt="Slide 2: Responsive Website Design" class="slide">
+            <img src="https://placehold.co/1920x1080/e65100/ffffff?text=Project+Dashboard" alt="Slide 3: Project Dashboard" class="slide">
+            <img src="https://placehold.co/1920x1080/37474f/ffffff?text=Software Troubleshooting" alt="Slide 4: Cloud Infrastructure" class="slide">
+            <img src="https://placehold.co/1920x1080/880e4f/ffffff?text=Building Database Systems" alt="Slide 5: Data Analysis Visualization" class="slide">
+        </div>
+
+        <!-- Navigation Bar -->
+        <nav class="fixed top-0 left-0 w-full z-20 p-6 sm:p-8 bg-black">
+            <div class="container mx-auto flex justify-between items-center">
+                <a href="#" class="text-white text-2xl font-bold tracking-wide" aria-label="Braima Jusu's Portfolio">Jusu Braima <br><span class="text-maron-400 font-normal text-3xl tracking-normal" style="font-family: 'Sacramento', cursive;">Web-Developer</span></a>
+                <div class="hidden sm:flex space-x-6 text-lg">
+                    <!-- Updated with icons -->
+                    <a href="#about" class="text-white hover:text-gray-200 transition duration-300"><i class="fas fa-user-circle mr-2"></i>About</a>
+                    <a href="#skills" class="text-white hover:text-gray-200 transition duration-300"><i class="fas fa-tools mr-2"></i>Skills</a>
+                    <a href="#projects" class="text-white hover:text-gray-200 transition duration-300"><i class="fas fa-folder-open mr-2"></i>Projects</a>
+                    <a href="#education" class="text-white hover:text-gray-200 transition duration-300"><i class="fas fa-graduation-cap mr-2"></i>Education</a>
+                    <a href="#contact" class="text-white hover:text-gray-200 transition duration-300"><i class="fas fa-envelope mr-2"></i>Contact</a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="sm:hidden text-white focus:outline-none" aria-label="Open mobile menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden sm:hidden fixed top-0 left-0 w-full h-full bg-black bg-opacity-90 z-20 flex flex-col items-center justify-center space-y-8 text-xl transition-all duration-300 transform scale-y-0 origin-top">
+            <a href="#about" class="text-white hover:text-gray-300" onclick="hideMobileMenu()"><i class="fas fa-user-circle mr-2"></i>About</a>
+            <a href="#skills" class="text-white hover:text-gray-300" onclick="hideMobileMenu()"><i class="fas fa-tools mr-2"></i>Skills</a>
+            <a href="#projects" class="text-white hover:text-gray-300" onclick="hideMobileMenu()"><i class="fas fa-folder-open mr-2"></i>Projects</a>
+            <a href="#education" class="text-white hover:text-gray-300" onclick="hideMobileMenu()"><i class="fas fa-graduation-cap mr-2"></i>Education</a>
+            <a href="#contact" class="text-white hover:text-gray-300" onclick="hideMobileMenu()"><i class="fas fa-envelope mr-2"></i>Contact</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 pt-24 pb-8">
+
+        <!-- About Section -->
+        <section id="about" class="my-16 flex flex-col md:flex-row items-center md:space-x-12 section-background-1 p-8 rounded-2xl shadow-xl">
+            <div class="md:w-1/3 mb-8 md:mb-0 text-center md:text-left">
+                <img src="Img\Profile Picture.png" alt="Profile picture of Braima Jusu" class="rounded-full mx-auto md:mx-0 w-48 h-48 sm:w-64 sm:h-64 object-cover shadow-lg">
+            </div>
+            <div class="md:w-2/3">
+                <h2 class="text-white text-4xl sm:text-5xl font-bold mb-4">Hi, I'm <span class="text-blue-400">Jusu Braima</span></h2>
+                <p class="text-lg sm:text-xl leading-relaxed text-gray-200">
+                    I am a passionate and results-driven developer with experience in creating dynamic and responsive web applications. I specialize in front-end technologies and have a strong foundation in back-end development. My goal is to build innovative solutions that solve real-world problems and provide an excellent user experience.
+                    I am always eager to learn new technologies and grow my skills. As an IT and Frontend Developer, I combine technical expertise with a keen eye for design to deliver seamless digital experiences. My skills span across frontend technologies—HTML5, CSS3, JavaScript, React, and TailwindCSS—alongside IT knowledge in system administration, hardware/software support, and troubleshooting.
+                    I am passionate about building solutions that not only look good but also perform efficiently and adapt well across devices. With experience working on both independent projects and collaborative team environments, I bring creativity, problem-solving, and adaptability to every challenge.
+                    Outside of development, I enjoy exploring emerging technologies, mentoring peers in IT best practices, and contributing to projects that empower communities through digital innovation.
+                </p>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="my-20 section-background-2 p-10 rounded-2xl shadow-xl">
+            <h2 class="text-white text-4xl sm:text-5xl font-bold text-center mb-12">My Skills</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                <!-- Skill Card 1 -->
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col items-center text-center transform hover:scale-105 duration-200">
+                    <i class="fab fa-html5 text-5xl text-orange-400 mb-4" aria-hidden="true"></i>
+                    <h3 class="text-white text-xl font-semibold mb-2">HTML5</h3>
+                    <p class="text-gray-300">Semantic markup and accessible web structures.</p>
+                </div>
+                <!-- Skill Card 2 -->
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col items-center text-center transform hover:scale-105 duration-200">
+                    <i class="fab fa-css3-alt text-5xl text-blue-400 mb-4" aria-hidden="true"></i>
+                    <h3 class="text-white text-xl font-semibold mb-2">CSS3 & Tailwind</h3>
+                    <p class="text-gray-300">Modern styling, animations, and responsive design.</p>
+                </div>
+                <!-- Skill Card 3 -->
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col items-center text-center transform hover:scale-105 duration-200">
+                    <i class="fab fa-js-square text-5xl text-yellow-400 mb-4" aria-hidden="true"></i>
+                    <h3 class="text-white text-xl font-semibold mb-2">JavaScript</h3>
+                    <p class="text-gray-300">DOM manipulation and dynamic web content.</p>
+                </div>
+                <!-- Skill Card 4 -->
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col items-center text-center transform hover:scale-105 duration-200">
+                    <i class="fab fa-react text-5xl text-blue-300 mb-4" aria-hidden="true"></i>
+                    <h3 class="text-white text-xl font-semibold mb-2">React</h3>
+                    <p class="text-gray-300">Building component-based user interfaces.</p>
+                </div>
+                <!-- Skill Card 5 -->
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col items-center text-center transform hover:scale-105 duration-200">
+                    <i class="fab fa-node-js text-5xl text-green-500 mb-4" aria-hidden="true"></i>
+                    <h3 class="text-white text-xl font-semibold mb-2">Node.js</h3>
+                    <p class="text-gray-300">Backend development with RESTful APIs.</p>
+                </div>
+                <!-- Skill Card 6 -->
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col items-center text-center transform hover:scale-105 duration-200">
+                    <i class="fas fa-database text-5xl text-gray-500 mb-4" aria-hidden="true"></i>
+                    <h3 class="text-white text-xl font-semibold mb-2">SQL & NoSQL</h3>
+                    <p class="text-gray-300">Database design and management.</p>
+                </div>
+                <!-- New Skill Card 7 -->
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col items-center text-center transform hover:scale-105 duration-200">
+                    <i class="fab fa-python text-5xl text-blue-500 mb-4" aria-hidden="true"></i>
+                    <h3 class="text-white text-xl font-semibold mb-2">Python</h3>
+                    <p class="text-gray-300">Scripting, backend, and data analysis.</p>
+                </div>
+                <!-- New Skill Card 8 -->
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col items-center text-center transform hover:scale-105 duration-200">
+                    <i class="fab fa-git-alt text-5xl text-red-500 mb-4" aria-hidden="true"></i>
+                    <h3 class="text-white text-xl font-semibold mb-2">Git</h3>
+                    <p class="text-gray-300">Version control and collaborative development.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="my-20 section-background-1 p-10 rounded-2xl shadow-xl">
+            <h2 class="text-white text-4xl sm:text-5xl font-bold text-center mb-12">My Projects</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project Card 1: E-commerce Platform -->
+                <div class="bg-slate-800 rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 transform hover:scale-105 duration-200">
+                    <img src="Img\E-Commerce.jpg" alt="Image of an E-commerce Platform" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-white text-2xl font-semibold mb-2">E-commerce Platform</h3>
+                        <p class="text-gray-300 mb-4">A full-stack e-commerce site with user authentication, product listings, and a shopping cart.</p>
+                        <a href="#contact.html" class="text-blue-400 hover:text-blue-300 font-semibold transition duration-300" target="_blank">View Project &rarr;</a>
+                    </div>
+                </div>
+                <!-- Project Card 2: Task Management App -->
+                <div class="bg-slate-800 rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 transform hover:scale-105 duration-200">
+                    <img src="Img\Task Management App.jpg" alt="Image of a Task Management App" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-white text-2xl font-semibold mb-2">Task Management App</h3>
+                        <p class="text-gray-300 mb-4">A responsive web application for managing tasks and deadlines with real-time updates.</p>
+                        <a href="" class="text-blue-400 hover:text-blue-300 font-semibold transition duration-300" target="_blank">View Project &rarr;</a>
+                    </div>
+                </div>
+                <!-- Project Card 3: Personal Blog -->
+                <div class="bg-slate-800 rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 transform hover:scale-105 duration-200">
+                    <img src="Img\personal Blog.png" alt="Image of a Personal Blog" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-white text-2xl font-semibold mb-2">Personal Blog</h3>
+                        <p class="text-gray-300 mb-4">A dynamic blog site with a content management system and a clean, minimalist design.</p>
+                        <a href="" class="text-blue-400 hover:text-blue-300 font-semibold transition duration-300" target="_blank">View Project &rarr;</a>
+                    </div>
+                </div>
+                <!-- Project Card 4: Mobile App Development -->
+                <div class="bg-slate-800 rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 transform hover:scale-105 duration-200">
+                    <img src="Img\Mobile UI.jpg" alt="Image of a Mobile App UI" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-white text-2xl font-semibold mb-2">Mobile App Development</h3>
+                        <p class="text-gray-300 mb-4">A cross-platform mobile app built with React Native for iOS and Android devices.</p>
+                        <a href="" class="text-blue-400 hover:text-blue-300 font-semibold transition duration-300" target="_blank">View Project &rarr;</a>
+                    </div>
+                </div>
+                <!-- Project Card 5: AI Chatbot -->
+                <div class="bg-slate-800 rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 transform hover:scale-105 duration-200">
+                    <img src="Img/Ai Chatbot.jpg" alt="Image of an AI Chatbot Interface" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-white text-2xl font-semibold mb-2">AI Chatbot</h3>
+                        <p class="text-gray-300 mb-4">A conversational AI chatbot integrated with a knowledge base for customer support.</p>
+                        <a href="" class="text-blue-400 hover:text-blue-300 font-semibold transition duration-300" target="_blank">View Project &rarr;</a>
+                    </div>
+                </div>
+                <!-- Project Card 6: Personal Portfolio -->
+                <div class="bg-slate-800 rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 transform hover:scale-105 duration-200">
+                    <img src="Img\Portfolio Web.png" alt="Image of Personal Portfolio Code" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-white text-2xl font-semibold mb-2">Personal Portfolio</h3>
+                        <p class="text-gray-300 mb-4">A single-page, responsive portfolio to showcase skills and projects.</p>
+                        <a href="" class="text-blue-400 hover:text-blue-300 font-semibold transition duration-300" target="_blank">View Project &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New: Educational Background Section -->
+        <section id="education" class="my-20 bg-white p-10 rounded-2xl shadow-xl">
+            <h2 class="text-black text-4xl sm:text-5xl font-bold text-center mb-12">Educational Background</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Education Card 1 -->
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+                    <div class="flex items-start">
+                        <i class="fas fa-university text-4xl text-blue-400 mr-4" aria-hidden="true"></i>
+                        <div>
+                            <h3 class="text-white text-xl font-semibold">Bachelor of Science in Business and Information Technology</h3>
+                            <p class="text-lg text-gray-300 font-medium">Njala University, Sierra Leone</p>
+                            <p class="text-sm text-gray-400 mt-1">2023 - 2027</p>
+                            <p class="text-gray-300 mt-4">Focused on Software Engineering, Data Structures, and algorithms. Completed a capstone project on web application development.</p>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Education Card 2 -->
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+                    <div class="flex items-start">
+                        <i class="fas fa-laptop-code text-4xl text-blue-400 mr-4" aria-hidden="true"></i>
+                        <div>
+                            <h3 class="text-white text-xl font-semibold">Diploma in Computer Hardware & Software </h3>
+                            <p class="text-lg text-gray-300 font-medium">Growth Centre Educational Institute, Bo Sierra Leone</p>
+                            <p class="text-sm text-gray-400 mt-1">2014 - 2015</p>
+                            <p class="text-gray-300 mt-4">Participated in software troblemshooting  and programming competitions, developing an early passion for technology.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Education Card 3 -->
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+                    <div class="flex items-start">
+                        <i class="fas fa-microchip text-4xl text-blue-400 mr-4" aria-hidden="true"></i>
+                        <div>
+                            <h3 class="text-white text-xl font-semibold">Certificate in Microsoft Packages</h3>
+                            <p class="text-lg text-gray-300 font-medium">Alison University-Galway Ireland</p>
+                            <p class="text-sm text-gray-400 mt-1">2018</p>
+                            <p class="text-gray-300 mt-4">Trained in Microsoft office Packages</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Education Card 3 -->
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+                    <div class="flex items-start">
+                        <i class="fas fa-chalkboard-teacher text-4xl text-blue-400 mr-4" aria-hidden="true"></i>
+                        <div>
+                            <h3 class="text-white text-xl font-semibold">Certificate in E-Learning Theory & Pratice</h3>
+                            <p class="text-lg text-gray-300 font-medium">Alison University-Galway Ireland</p>
+                            <p class="text-sm text-gray-400 mt-1">2018</p>
+                            <p class="text-gray-300 mt-4">E-learning theory and practice is about understanding how people learn effectively using digital tools, platforms, and methods,
+                                and applying this knowledge in real-world teaching and training situations. </p>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Education Card 3 (New Placeholder) -->
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+                    <div class="flex items-start">
+                        <i class="fas fa-code text-4xl text-blue-400 mr-4" aria-hidden="true"></i>
+                        <div>
+                            <h3 class="text-white text-xl font-semibold">Certificate in Web Development</h3>
+                            <p class="text-lg text-gray-300 font-medium">Alison University Galway Ireland Online</p>
+                            <p class="text-sm text-gray-400 mt-1">2025</p>
+                            <p class="text-gray-300 mt-4">Completed a professional certificate program in modern web technologies, including React and Tailwind CSS.</p>
+                        </div>
+                        <div class="bg-slate-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+                    <div class="flex items-start">
+                        <i class="fas fa-code text-4xl text-blue-400 mr-4" aria-hidden="true"></i>
+                        <div>
+                            <h3 class="text-white text-xl font-semibold">Certificate in Web Development</h3>
+                            <p class="text-lg text-gray-300 font-medium">Alison University Galway Ireland Online</p>
+                            <p class="text-sm text-gray-400 mt-1">2025</p>
+                            <p class="text-gray-300 mt-4">Completed a professional certificate program in modern web technologies, including React and Tailwind CSS.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="my-20 section-background-2 p-10 rounded-2xl shadow-xl">
+            <h2 class="text-white text-4xl sm:text-5xl font-bold text-center mb-12">Get in Touch</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 justify-items-center">
+                <!-- Phone Block -->
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 w-full max-w-xs text-center">
+                    <i class="fas fa-phone-alt text-4xl text-blue-400 mb-4" aria-hidden="true"></i>
+                    <h3 class="text-white text-lg font-semibold mb-2">Call</h3>
+                    <p class="text-gray-300 mt-2">(+23276) 664-653</p>
+                </div>
+                <!-- Email Block -->
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 w-full max-w-xs text-center">
+                    <i class="fas fa-envelope text-4xl text-blue-400 mb-4" aria-hidden="true"></i>
+                    <h3 class="text-white text-lg font-semibold mb-2">Email</h3>
+                    <a href="mailto:jusubraima27@gmail.com" class="text-gray-300 hover:text-blue-300 mt-2 block">jusubraima27@gmail.com</a>
+                </div>
+                <!-- Location Block -->
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 w-full max-w-xs text-center">
+                    <i class="fas fa-map-marker-alt text-4xl text-blue-400 mb-4" aria-hidden="true"></i>
+                    <h3 class="text-white text-lg font-semibold mb-2">Location</h3>
+                    <p class="text-gray-300 mt-2">37 Musa Street, Bo City, Sierra Leone-West Africa</p>
+                </div>
+                <!-- LinkedIn Block -->
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 w-full max-w-xs text-center">
+                    <i class="fab fa-linkedin text-4xl text-blue-400 mb-4" aria-hidden="true"></i>
+                    <h3 class="text-white text-lg font-semibold mb-2">LinkedIn</h3>
+                    <a href="https://www.linkedin.com/in/braima-jusu-a8b49b37a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="text-gray-300 hover:text-blue-300 mt-2 block" target="_blank" aria-label="LinkedIn Profile">Your LinkedIn Profile</a>
+                </div>
+                <!-- GitHub Block -->
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 w-full max-w-xs text-center">
+                    <i class="fab fa-github text-4xl text-blue-400 mb-4" aria-hidden="true"></i>
+                    <h3 class="text-white text-lg font-semibold mb-2">GitHub</h3>
+                    <a href="https://github.com/jusu-braima" class="text-gray-300 hover:text-blue-300 mt-2 block" target="_blank" aria-label="GitHub Profile">Your GitHub Profile</a>
+                </div>
+                <!-- WhatsApp Block -->
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 w-full max-w-xs text-center">
+                    <i class="fab fa-whatsapp text-4xl text-emerald-400 mb-4" aria-hidden="true"></i>
+                    <h3 class="text-white text-lg font-semibold mb-2">WhatsApp</h3>
+                    <a href="https://wa.me/dl" class="text-gray-300 hover:text-emerald-300 mt-2 block" target="_blank" aria-label="Message on WhatsApp">Message on WhatsApp</a>
+                </div>
+                <!-- Facebook Block -->
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 w-full max-w-xs text-center">
+                    <i class="fab fa-facebook text-4xl text-blue-400 mb-4" aria-hidden="true"></i>
+                    <h3 class="text-white text-lg font-semibold mb-2">Facebook</h3>
+                    <a href="https://www.facebook.com/profile.php?id=61578117357849" class="text-gray-300 hover:text-blue-300 mt-2 block" target="_blank" aria-label="Facebook Profile">Your Facebook Profile</a>
+                </div>
+            </div>
+            
+            <!-- Contact Form -->
+            <div class="mt-16 max-w-3xl mx-auto p-8 bg-slate-800 rounded-2xl shadow-lg">
+                <h3 class="text-white text-3xl font-bold text-center mb-6">Send Me a Message</h3>
+                <!-- IMPORTANT: You MUST replace the placeholder URL below with your unique Formspree endpoint -->
+                <!-- To get your endpoint, go to https://formspree.io, sign up, create a new form, and copy the URL -->
+                <form action="https://api.web3forms.com/submit" method="POST">
+                    <div class="mb-4">
+                          <input type="hidden" name="access_key" value="8de95a35-8e6d-48ef-86e0-96e6c31da2eb">
+                        <label for="name" class="block text-gray-300 text-sm font-bold mb-2">Name</label>
+                        <input type="text" id="name" name="name" class="w-full px-4 py-2 border rounded-md bg-gray-700 text-white focus:outline-none focus:border-blue-400 transition-colors duration-300" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="email" class="block text-gray-300 text-sm font-bold mb-2">Email</label>
+                        <input type="email" id="email" name="_replyto" class="w-full px-4 py-2 border rounded-md bg-gray-700 text-white focus:outline-none focus:border-blue-400 transition-colors duration-300" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="subject" class="block text-gray-300 text-sm font-bold mb-2">Subject</label>
+                        <input type="text" id="subject" name="subject" class="w-full px-4 py-2 border rounded-md bg-gray-700 text-white focus:outline-none focus:border-blue-400 transition-colors duration-300" required>
+                    </div>
+                    <div class="mb-6">
+                        <label for="message" class="block text-gray-300 text-sm font-bold mb-2">Message</label>
+                        <textarea id="message" name="message" rows="5" class="w-full px-4 py-2 border rounded-md bg-gray-700 text-white focus:outline-none focus:border-blue-400 transition-colors duration-300" required></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-500 text-white font-bold py-3 px-4 rounded-md hover:bg-blue-600 transition-colors duration-300 shadow-md transform hover:scale-105">
+                        Send Message
+                    </button>
+                    <!-- Message status element -->
+                    <div id="form-status" class="mt-4 text-center text-gray-300"></div>
+                </form>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-4">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2025 Jusu Braima. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for slideshow, mobile menu, and form submission -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const slides = document.querySelectorAll('.slide');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const contactForm = document.getElementById('contact-form');
+            const formStatus = document.getElementById('form-status');
+            let currentSlide = 0;
+
+            /**
+             * Shows a specific slide in the slideshow.
+             * @param {number} index - The index of the slide to show.
+             */
+            function showSlide(index) {
+                slides.forEach((slide, i) => {
+                    if (i === index) {
+                        slide.classList.add('active');
+                    } else {
+                        slide.classList.remove('active');
+                    }
+                });
+            }
+
+            /**
+             * Advances the slideshow to the next slide.
+             */
+            function nextSlide() {
+                currentSlide = (currentSlide + 1) % slides.length;
+                showSlide(currentSlide);
+            }
+
+            // Auto-advance slides every 5 seconds
+            setInterval(nextSlide, 5000);
+
+            // Toggle mobile menu visibility and animation
+            mobileMenuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    // Use a small timeout to allow for the transition
+                    setTimeout(() => {
+                        mobileMenu.classList.add('scale-y-100');
+                    }, 10);
+                } else {
+                    mobileMenu.classList.remove('scale-y-100');
+                    // Hide after the transition
+                    setTimeout(() => {
+                        mobileMenu.classList.add('hidden');
+                    }, 300);
+                }
+            });
+
+            // Function to hide mobile menu for click events on links
+            window.hideMobileMenu = function() {
+                mobileMenu.classList.remove('scale-y-100');
+                setTimeout(() => {
+                    mobileMenu.classList.add('hidden');
+                }, 300);
+            }
+
+            // Handle contact form submission
+            if (contactForm) {
+                contactForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+
+                    // Show loading state and disable button
+                    formStatus.textContent = "Sending message...";
+                    formStatus.classList.remove('text-green-500', 'text-red-500');
+                    const submitButton = contactForm.querySelector('button[type="submit"]');
+                    submitButton.disabled = true;
+
+                    const form = e.target;
+                    const data = new FormData(form);
+                    const action = form.action;
+
+                    try {
+                        const response = await fetch(action, {
+                            method: 'POST',
+                            body: data,
+                            headers: {
+                                'Accept': 'application/json'
+                            }
+                        });
+
+                        if (response.ok) {
+                            formStatus.textContent = "Thank you! Your message has been sent successfully.";
+                            formStatus.classList.add('text-green-500');
+                            form.reset(); // Clear the form fields
+                        } else {
+                            const errorData = await response.json();
+                            let errorMessage = "Failed to send message.";
+                            if (errorData && errorData.error) {
+                                errorMessage += ` Error: ${errorData.error}`;
+                            } else if (response.status === 404) {
+                                errorMessage = "Formspree URL not found. Please check your form's action attribute!";
+                            }
+                            formStatus.textContent = errorMessage;
+                            formStatus.classList.add('text-red-500');
+                            console.error('Form submission error:', errorData);
+                        }
+                    } catch (error) {
+                        formStatus.textContent = "An error occurred. Please try again later.";
+                        formStatus.classList.add('text-red-500');
+                        console.error('Form submission error:', error);
+                    } finally {
+                        submitButton.disabled = false; // Re-enable the button
+                    }
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
